@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Letter 💌</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffb6c1;
+  overflow:hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.heart{
+  position:absolute;
+  color:red;
+  animation: float 6s infinite;
+  font-size:20px;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh); opacity:1;}
+  100%{transform:translateY(-10vh); opacity:0;}
+}
+
+.envelope{
+  position:relative;
+  width:260px;
+  height:180px;
+  background:#f5d76e;
+  cursor:pointer;
+}
+
+.envelope::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  border-left:130px solid transparent;
+  border-right:130px solid transparent;
+  border-top:90px solid #f1c40f;
+}
+
+.letter{
+  position:absolute;
+  top:20px;
+  left:20px;
+  width:220px;
+  height:140px;
+  background:white;
+  text-align:center;
+  padding-top:30px;
+  font-size:18px;
+  display:none;
+}
+
+.open .letter{
+  display:block;
+}
+
+.text{
+  position:absolute;
+  bottom:-35px;
+  width:100%;
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()">
+  <div class="letter">
+    💕 Dear Love 💕<br><br>
+    You are my happiness ❤️<br>
+    I love you forever 😘
+  </div>
+  <div class="text">Place your hand here 🤍</div>
+</div>
+
+<script>
+function openLetter(){
+  document.querySelector('.envelope').classList.toggle('open');
+}
+
+for(let i=0;i<20;i++){
+  let h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='❤️';
+  h.style.left=Math.random()*100+'%';
+  h.style.animationDelay=Math.random()*5+'s';
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
